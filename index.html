@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Fake Hacker Console</title>
+  <style>
+    body {
+      background: #0b0f14;
+      color: #9fe870;
+      font: 16px/1.6 monospace;
+      padding: 20px;
+    }
+    h1 {
+      color: red;
+      text-align: center;
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      font-weight: bold;
+      text-shadow: 0 0 10px #ff0000;
+    }
+    .box {
+      max-width: 800px;
+      margin: auto;
+      border: 1px solid #2a2f36;
+      padding: 20px;
+      border-radius: 12px;
+      background: #11161d;
+      box-shadow: 0 0 15px rgba(0,0,0,0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>WE HACKED YOU NOW 😈</h1>
+  <div class="box" id="out"></div>
+
+  <script>
+    const lines = [
+      "[*] Initializing secure tunnel...",
+      "[*] Handshake complete.",
+      "[*] Scanning local network (192.168.x.x)...",
+      "[*] Found 3 active hosts.",
+      "[*] Probing open ports...",
+      "[*] Port 22 open | Port 80 open | Port 443 open",
+      "[*] Attempting brute-force login...",
+      "[*] Password attempts: 1... 2... 3... 17... 42...",
+      "[*] Login success on host 192.168.1.5",
+      "[*] Downloading system files...",
+      "[*] Files queued: config.sys, user.dat, memes.zip 😂",
+      "[*] Uploading memes to target...",
+      "[*] Operation complete.",
+      "",
+      "✅ انتهى — ده هزار فقط. مفيش أي تجسس أو سرقة بيانات. ✌️"
+    ];
+
+    let i = 0, out = document.getElementById('out');
+
+    function typeLine() {
+      if (i < lines.length) {
+        out.innerHTML += lines[i++] + "<br>";
+        // وقت عشوائي بين 0.8 ثانية و 2.5 ثانية
+        let delay = 800 + Math.random() * 1700;
+        setTimeout(typeLine, delay);
+      }
+    }
+    typeLine();
+  </script>
+
+</body>
+</html>
